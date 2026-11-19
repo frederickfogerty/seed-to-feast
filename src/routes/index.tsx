@@ -19,6 +19,7 @@ import {
 } from "@/lib/plan";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Seed to Feast — a year of growing, planned for your garden" },
