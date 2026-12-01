@@ -387,7 +387,7 @@ export function PlanView({ plan, onRestart }: { plan: GardenPlan; onRestart: () 
         subtitle="Do these jobs in the week shown and everything else takes care of itself."
         action={
           <Button variant="default" size="sm" onClick={downloadCsv}>
-            <Download className="h-4 w-4" /> Download CSV
+            <Download className="h-4 w-4" /> Download week-by-week list
           </Button>
         }
       >
