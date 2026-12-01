@@ -239,8 +239,8 @@ export function PlanView({ plan, onRestart }: { plan: GardenPlan; onRestart: () 
         title="Crops and seeds to buy"
         subtitle="Quantities are sized to your space and household, with spare seed for thinning and losses."
         action={
-          <Button variant="outline" size="sm" onClick={downloadSeedList}>
-            <Download className="h-4 w-4" /> Download CSV
+          <Button variant="default" size="sm" onClick={downloadSeedList}>
+            <Download className="h-4 w-4" /> Download list of seeds to order
           </Button>
         }
       >
@@ -338,7 +338,7 @@ export function PlanView({ plan, onRestart }: { plan: GardenPlan; onRestart: () 
         subtitle="The shape of the year at a glance."
         id="season-plan"
         action={
-          <Button variant="outline" size="sm" onClick={printSeasons}>
+          <Button variant="default" size="sm" onClick={printSeasons}>
             <Printer className="h-4 w-4" /> Print / PDF
           </Button>
         }
@@ -386,7 +386,7 @@ export function PlanView({ plan, onRestart }: { plan: GardenPlan; onRestart: () 
         title="Week by week"
         subtitle="Do these jobs in the week shown and everything else takes care of itself."
         action={
-          <Button variant="outline" size="sm" onClick={downloadCsv}>
+          <Button variant="default" size="sm" onClick={downloadCsv}>
             <Download className="h-4 w-4" /> Download CSV
           </Button>
         }
