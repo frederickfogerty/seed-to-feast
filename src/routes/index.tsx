@@ -58,6 +58,7 @@ function Chip({
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={`rounded-full border px-4 py-2 text-sm transition-colors ${
         active
           ? "border-primary bg-primary text-primary-foreground"
@@ -229,6 +230,7 @@ function Index() {
               <h3 className="text-lg">How many people are you feeding?</h3>
               <div className="mt-3 flex items-center gap-4">
                 <Slider
+                  aria-label="Number of people to feed"
                   value={[household]}
                   min={1}
                   max={8}
@@ -267,6 +269,7 @@ function Index() {
               </p>
               <div className="mt-6 flex items-center gap-4">
                 <Slider
+                  aria-label="Plot area in square metres"
                   value={[spaceM2]}
                   min={2}
                   max={200}
@@ -280,16 +283,17 @@ function Index() {
             <div className="rounded-lg border border-border/70 p-4">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <Label className="text-base">Greenhouse or polytunnel?</Label>
+                  <Label htmlFor="greenhouse" className="text-base">Greenhouse or polytunnel?</Label>
                   <p className="text-sm text-muted-foreground">
                     Unlocks winter salads, chillies and much earlier sowings.
                   </p>
                 </div>
-                <Switch checked={greenhouse} onCheckedChange={setGreenhouse} />
+                <Switch id="greenhouse" checked={greenhouse} onCheckedChange={setGreenhouse} />
               </div>
               {greenhouse && (
                 <div className="mt-5 flex items-center gap-4">
                   <Slider
+                    aria-label="Greenhouse area in square metres"
                     value={[greenhouseM2]}
                     min={2}
                     max={40}
@@ -321,8 +325,8 @@ function Index() {
               />
             </div>
             <div>
-              <Label className="block">Half of the world</Label>
-              <div className="mt-2 flex flex-wrap gap-2">
+              <Label id="hemisphere-label" className="block">Half of the world</Label>
+              <div role="group" aria-labelledby="hemisphere-label" className="mt-2 flex flex-wrap gap-2">
                 {(["north", "south"] as Hemisphere[]).map((h) => (
                   <Chip key={h} active={hemisphere === h} onClick={() => setHemisphere(h)}>
                     {h === "north" ? "Northern hemisphere" : "Southern hemisphere"}
@@ -331,8 +335,8 @@ function Index() {
               </div>
             </div>
             <div>
-              <Label className="block">Your climate</Label>
-              <div className="mt-2 flex flex-wrap gap-2">
+              <Label id="climate-label" className="block">Your climate</Label>
+              <div role="group" aria-labelledby="climate-label" className="mt-2 flex flex-wrap gap-2">
                 {(
                   [
                     ["cool", "Cool — late springs, frost into May"],
@@ -355,6 +359,7 @@ function Index() {
               <div className="mt-4 flex items-center gap-4">
                 <span className="w-20 text-xs text-muted-foreground">Raised</span>
                 <Slider
+                  aria-label="Percentage of raised beds"
                   value={[raisedPct]}
                   min={0}
                   max={100}
@@ -378,6 +383,7 @@ function Index() {
               <div className="mt-4 flex items-center gap-4">
                 <span className="w-16 text-xs text-muted-foreground">75 cm</span>
                 <Slider
+                  aria-label="Bed width in centimetres"
                   value={[bedWidthCm]}
                   min={75}
                   max={120}
@@ -401,8 +407,8 @@ function Index() {
         {step === 3 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl">How much growing have you done?</h2>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <h2 id="experience-label" className="text-2xl">How much growing have you done?</h2>
+              <div role="group" aria-labelledby="experience-label" className="mt-3 flex flex-wrap gap-2">
                 {(
                   [
                     ["none", "First time"],

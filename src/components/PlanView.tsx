@@ -317,9 +317,9 @@ export function PlanView({ plan, onRestart }: { plan: GardenPlan; onRestart: () 
             {plan.beds.steps.map((s, i) => (
               <li key={s.title} className="rounded-lg border border-border/70 bg-secondary/40 p-4">
                 <div className="flex items-center justify-between gap-3">
-                  <h4 className="font-display text-lg">
+                  <h3 className="font-display text-lg">
                     {i + 1}. {s.title}
-                  </h4>
+                  </h3>
                   <span className="flex items-center gap-1 text-xs text-muted-foreground">
                     <Clock className="h-3 w-3" />
                     {s.hours} h

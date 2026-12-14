@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Accessibility
+- Forward Slider accessible-name props to its Thumb, because the thumb is the focusable slider control.
+- Label planner choice groups and expose chip selection with aria-pressed; bed steps use H3 under their H2 section.
